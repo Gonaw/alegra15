@@ -35,20 +35,40 @@
   .frase{font-family:Parisienne,cursive;font-size:clamp(32px,8.5vw,44px);line-height:1.4;color:var(--oro);margin-top:8px;text-wrap:balance}
   h2,.grande{text-wrap:balance}
   .xv{font-size:clamp(36px,10vw,50px);font-weight:600;line-height:1.2;color:var(--noche);letter-spacing:1px}
+  :root{--tinta:#e8e9f0;--oro:#cdd2e0;--oro-claro:#3a4166;--marfil:#141933;--noche:#1f2647}
+  html{scroll-behavior:smooth}
+  body::before{opacity:.22}
+  h2,.frase{font-family:'Cormorant Garamond',Georgia,serif;font-style:italic;font-weight:400}
+  .btn{background:#cdd2e0;border-color:#cdd2e0;color:#141933}
+  .btn.borde{background:transparent;color:#cdd2e0}
+  .btn:focus-visible{outline-color:#fff}
+  .noche{color:#e8e9f0}
+  .noche h2,.cuenta b{color:#cdd2e0}
+  .portada{position:relative;padding:0;height:100vh;height:100svh;min-height:520px;overflow:hidden}
+  .portada img{width:100%;height:100%;object-fit:cover;object-position:35% 25%;display:block}
+  .sobre{position:absolute;left:0;right:0;bottom:0;padding:120px 20px 32px;background:linear-gradient(transparent,rgba(20,25,51,.75) 40%,#141933)}
+  .sobre .xv{color:#fff;letter-spacing:3px;font-size:clamp(26px,7vw,36px)}
+  .sobre h1{color:#fff}
+  @media (min-width:700px){.portada{max-width:560px;margin:0 auto}}
+  @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
 </style>
 </head>
 <body>
 
-<header class="caja">
-  <p class="xv">Mis XV años</p>
-  <h1>Alegra</h1>
-  <img class="foto" src="alegra.jpg" alt="Alegra">
-  <p class="frase">Hay momentos que se celebran una sola vez en la vida, y quiero compartirlo con vos.</p>
+<header class="portada">
+  <img src="alegra.jpg" alt="Alegra">
+  <div class="sobre">
+    <p class="xv">Mis XV años</p>
+    <h1>Alegra</h1>
+    <a class="btn" href="#invitacion">Abrir invitación</a>
+  </div>
 </header>
+
+<section id="invitacion"><div class="caja"><p class="frase">Hay momentos que se celebran una sola vez en la vida, y quiero compartirlo con vos.</p></div></section>
 
 <section class="noche" id="cuenta-bloque" hidden>
   <div class="caja">
-    <h2 id="cuenta-titulo">Falta muy poco</h2>
+    <h2 id="cuenta-titulo">Guardá la fecha</h2>
     <div class="cuenta" id="cuenta" role="timer">
       <div><b id="dias"></b>días</div>
       <div><b id="horas"></b>horas</div>
@@ -79,7 +99,7 @@
 </div></section>
 
 <section><div class="caja">
-  <h2>Confirmación</h2>
+  <h2>¿Venís?</h2>
   <p>Por favor, confirmá tu asistencia antes del <strong>17 de enero</strong>.</p>
   <a class="btn" href="https://wa.me/5491139178947?text=Hola%2C%20confirmo%20mi%20asistencia%20a%20los%2015%20a%C3%B1os%20de%20Alegra%20%F0%9F%92%9B" target="_blank" rel="noopener">Confirmar por WhatsApp</a>
 </div></section>
