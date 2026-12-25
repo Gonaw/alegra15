@@ -60,7 +60,7 @@
   <div class="sobre">
     <p class="xv">Mis XV años</p>
     <h1>Alegra</h1>
-    <a class="btn" href="#invitacion">Abrir invitación</a>
+    <a class="btn" href="#invitacion" id="abrir">Abrir invitación</a>
   </div>
 </header>
 
@@ -88,7 +88,6 @@
 
 <section><div class="caja">
   <h2>Dress code</h2>
-  <p>Elegante sport</p>
   <p>Para que nuestra quinceañera brille como la protagonista de este día, les pedimos evitar los tonos <strong>celeste</strong> y <strong>plateado</strong>.</p>
 </div></section>
 
@@ -133,6 +132,18 @@
     if (!navigator.clipboard) return fallo();
     navigator.clipboard.writeText('alegra.celeste').then(function(){ boton.textContent = '¡Alias copiado!'; }, fallo);
   });
+})();
+</script>
+<audio id="cancion" src="cancion.mp3" loop preload="none"></audio>
+<button type="button" class="btn" id="musica" hidden style="position:fixed;right:14px;bottom:14px;margin:0;z-index:20">Pausar música</button>
+<script>
+(function(){
+  var a = document.getElementById('cancion'), m = document.getElementById('musica');
+  function sonar(){ a.play().then(function(){ m.hidden = false; }).catch(function(){}); }
+  a.addEventListener('play', function(){ m.textContent = 'Pausar música'; });
+  a.addEventListener('pause', function(){ m.textContent = 'Poner música'; });
+  document.getElementById('abrir').addEventListener('click', sonar);
+  m.addEventListener('click', function(){ a.paused ? sonar() : a.pause(); });
 })();
 </script>
 </body>
